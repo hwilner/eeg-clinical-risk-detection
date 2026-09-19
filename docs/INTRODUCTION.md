@@ -16,7 +16,7 @@ Prior abnormal-EEG work is dominated by from-scratch classifiers on TUAB [10, 12
 
 ## Research questions
 
-1. How well do Paper 1's pretrained representations support abnormal-EEG triage (TUAB) and event-level risk detection (TUEV) versus from-scratch baselines [2, 10, 13-ref]?
+1. How well do Paper 1's pretrained representations support abnormal-EEG triage (TUAB) and event-level risk detection (TUEV) versus from-scratch baselines [2, 10, 16]?
 2. Are foundation-model probability estimates calibrated, and how much do recalibration methods (Platt scaling, isotonic regression, temperature scaling [13]) improve them?
 3. Under decision-curve analysis [15], across which threshold-probability ranges does model-guided triage yield positive net benefit over treat-all and treat-none strategies?
 4. Does clinical utility persist under realistic prevalence shifts and on event-level (rather than recording-level) predictions?
