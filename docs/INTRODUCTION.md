@@ -2,6 +2,8 @@
 
 **Series note:** This is **Paper 3 of 4** in the clinical EEG foundation-model series. **It builds directly on Paper 1** (`eeg-foundation-benchmark`): the frozen encoder, preprocessing, and TUAB abnormality task are inputs. Label mining uses TUEG's clinician text reports, a resource exploited in almost no prior work.
 
+**Concept figure:** the triage pipeline — the EEG reading queue → Paper 1 preprocessing → frozen TUEG-pretrained encoder → three heads (TUAB abnormal/normal triage, TUEV event detection, report-mined risk) → calibration check and repair → decision-curve analysis → a reordered queue in which the highest-risk recordings are read first. See [figures/concept_figure.md](figures/concept_figure.md) for a faithful Mermaid rendering (the FigForge/NeurIPS-style PNG could not be committed with the current text-only tooling).
+
 ## Background
 
 Clinical EEG is inexpensive, portable, and ubiquitous, but its interpretation is a scarce expert resource. Routine studies must be read by trained neurophysiologists, backlogs are common, and abnormal recordings — which may indicate epilepsy, encephalopathy, or elevated risk of cognitive and psychiatric disease — compete for attention with normal ones [1]. A reliable automated *triage* layer that flags abnormal EEGs and stratifies clinical risk could shorten time-to-read for the studies most likely to change management. This is a different goal from diagnosis: triage systems must be well calibrated and must justify their predictions in terms of clinical utility, not just discrimination.
