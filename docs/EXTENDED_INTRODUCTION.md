@@ -23,35 +23,35 @@ Every idea below is built from these pieces. Each is defined in plain words
 with a tiny example; the symbols are only shorthand for the words.
 
 - **Variable** — a letter standing in for a number not yet fixed. "The model
-  scored $0.87$ on recording $r$" — $r$ is the variable.
+  scored $`0.87`$ on recording $`r`$" — $`r`$ is the variable.
 - **Probability as a fraction of cases** — count favorable cases, divide by
-  all cases. 6 abnormal in a queue of 60: probability $6/60 = 0.1$.
+  all cases. 6 abnormal in a queue of 60: probability $`6/60 = 0.1`$.
 - **log2 (logarithm base 2)** — the number of yes/no questions needed to
-  find one option among $n$ equally likely ones: $\log_2(4) = 2$ questions.
+  find one option among $`n`$ equally likely ones: $`\log_2(4) = 2`$ questions.
 - **Entropy** — the average number of yes/no questions needed to pin down a
   random answer, in bits. A 50/50 coin flip costs 1 bit; a sure thing
   costs 0 bits.
 - **Sensitivity (catch rate)** — of all truly abnormal cases, the fraction
-  flagged: $\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})$. Catch 18 of 20:
-  sensitivity $= 0.9$.
+  flagged: $`\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})`$. Catch 18 of 20:
+  sensitivity $`= 0.9`$.
 - **Precision** — of all flagged cases, the fraction truly abnormal:
-  $\mathrm{TP}/(\mathrm{TP}+\mathrm{FP})$. 18 real of 21 flags:
-  precision $\approx 0.86$.
+  $`\mathrm{TP}/(\mathrm{TP}+\mathrm{FP})`$. 18 real of 21 flags:
+  precision $`\approx 0.86`$.
 - **AUROC** — the probability that a random abnormal case outranks a random
   normal one; count winning pairs, divide by all pairs. 8 of 9 pairs:
-  AUROC $= 8/9 \approx 0.89$.
+  AUROC $`= 8/9 \approx 0.89`$.
 - **Calibration** — predicted probabilities match reality: among cases the
   model calls "80% sure," about 80% should turn out abnormal. 6 of 10
   right at "80%" is overconfidence, not calibration.
 - **Expected calibration error (ECE)** — the weighted average gap between
   "said" and "was right" across confidence buckets. One bucket saying 0.80
-  and delivering 0.60 contributes $|0.80 - 0.60| = 0.20$.
+  and delivering 0.60 contributes $`|0.80 - 0.60| = 0.20`$.
 - **Net benefit** — catches minus penalized false alarms, where the penalty
   is an exchange rate chosen by the clinician. 16 catches and 14 alarms at
-  rate 0.25: $0.16 - 14/100 \times 0.25 = 0.125$.
+  rate 0.25: $`0.16 - 14/100 \times 0.25 = 0.125`$.
 - **Threshold / exchange rate** — the risk level at which you act, and
   equivalently how many false alarms one catch is worth. Acting at 20%
-  risk values a catch at $0.2/0.8 = 0.25$ alarms.
+  risk values a catch at $`0.2/0.8 = 0.25`$ alarms.
 
 ---
 
@@ -97,9 +97,11 @@ by distance from the normal cloud's center — e.g. (8,6) is
 sqrt((8-2)²+(6-2)²) = sqrt(52) ≈ 7.2 away — is already a primitive triage.
 In symbols, that distance is the Euclidean formula
 
-$$d(A, B) = \sqrt{\sum_i (A_i - B_i)^2}$$
+```math
+d(A, B) = \sqrt{\sum_i (A_i - B_i)^2}
+```
 
-which here reads $\sqrt{(8-2)^2 + (6-2)^2} = \sqrt{36 + 16} = \sqrt{52} \approx 7.2$.
+which here reads $`\sqrt{(8-2)^2 + (6-2)^2} = \sqrt{36 + 16} = \sqrt{52} \approx 7.2`$.
 *What it buys you:* "which recording first" becomes "which point is
 farthest out," visible at a glance. *What it costs you:* two summaries
 cannot carry everything; the encoder's job is to pick better coordinates
@@ -107,12 +109,14 @@ than a human can.
 
 **Road 3 — Information by counting: what one recording is worth.** A queue
 of 60 recordings, 6 abnormal: guessing "is this one abnormal?" with no
-information costs log2(60) − (6/60)·log2(6) − (54/60)·log2(54) ≈ 0.66
+information costs log2(60) − (6/60)·log2(6) − (54/60)·log2(54) ≈ 0.47
 yes/no questions on average. That average is the entropy formula
 
-$$H = -\sum_i p_i \log_2 p_i$$
+```math
+H = -\sum_i p_i \log_2 p_i
+```
 
-applied to the two outcomes: $H = -(6/60)\log_2(6/60) - (54/60)\log_2(54/60) \approx 0.66$ bits.
+applied to the two outcomes: $`H = -(6/60)\log_2(6/60) - (54/60)\log_2(54/60) \approx 0.47`$ bits.
 A triage model that hands you a shortlist of
 10 containing 5 abnormals shrinks the question to nearly a coin flip per
 shortlist member — the model *answered most of the question for free*.
@@ -166,9 +170,11 @@ flags, is it right?" = 18/21 ≈ 86%. Every detection metric in this paper is
 a ratio of these four counts. In symbols, with TP = true positives,
 FP = false alarms, FN = misses, TN = true negatives:
 
-$$\text{sensitivity} = \frac{\mathrm{TP}}{\mathrm{TP} + \mathrm{FN}} = \frac{18}{18 + 2} = 0.90, \qquad
+```math
+\text{sensitivity} = \frac{\mathrm{TP}}{\mathrm{TP} + \mathrm{FN}} = \frac{18}{18 + 2} = 0.90, \qquad
 \text{false-alarm rate} = \frac{\mathrm{FP}}{\mathrm{FP} + \mathrm{TN}} = \frac{3}{3 + 77} \approx 0.04, \qquad
-\text{precision} = \frac{\mathrm{TP}}{\mathrm{TP} + \mathrm{FP}} = \frac{18}{18 + 3} \approx 0.86$$
+\text{precision} = \frac{\mathrm{TP}}{\mathrm{TP} + \mathrm{FP}} = \frac{18}{18 + 3} \approx 0.86
+```
 
 *Worked example:* moving the threshold up
 migrates counts down the left column and up the right — nothing else
@@ -224,12 +230,14 @@ Pick one abnormal and one normal recording at random: what are the odds the
 abnormal one scored higher? 3 × 3 = 9 pairs; the abnormal wins 8 (only the
 .35 abnormal loses to the .60 normal). ~89%. That number is the **AUROC** —
 the probability a random positive outranks a random negative; 0.5 is
-coin-flip, 1.0 perfect. In symbols, with $S_{+}$ a random abnormal score
-and $S_{-}$ a random normal one:
+coin-flip, 1.0 perfect. In symbols, with $`S_{+}`$ a random abnormal score
+and $`S_{-}`$ a random normal one:
 
-$$\mathrm{AUROC} = P\left(S_{+} > S_{-}\right)$$
+```math
+\mathrm{AUROC} = P\left(S_{+} > S_{-}\right)
+```
 
-and our 8 winning pairs out of 9 are the counted estimate $8/9 \approx 0.89$.
+and our 8 winning pairs out of 9 are the counted estimate $`8/9 \approx 0.89`$.
 It summarizes ranking at every threshold at once.
 
 ### The many roads to ranking
@@ -267,9 +275,11 @@ accuracy score would have told you, because the ranking could be perfect
 while the probabilities are inflated. **Calibration** is the property that
 "80% sure" means 80% in reality — in symbols,
 
-$$P\big(\text{abnormal} \,\big|\, \hat{p} = 0.8\big) = 0.8$$
+```math
+P\big(\text{abnormal} \,\big|\, \hat{p} = 0.8\big) = 0.8
+```
 
-and our bucket fails it: $6/10 = 0.6 \neq 0.8$.
+and our bucket fails it: $`6/10 = 0.6 \neq 0.8`$.
 It matters because people act on the
 number: a doctor who sees "95%" reads the study now; "15%", after lunch.
 Modern neural networks are famously accurate and miscalibrated at once
@@ -278,13 +288,15 @@ Modern neural networks are famously accurate and miscalibrated at once
 
 To measure it, group predictions into confidence buckets and compare
 "said" vs. "was right"; the weighted average gap is the **expected
-calibration error (ECE)** — 0 is perfect. In symbols, for buckets $k$
-holding $n_k$ of $N$ cases, with average prediction $\bar{p}_k$ and
-observed frequency $\bar{y}_k$:
+calibration error (ECE)** — 0 is perfect. In symbols, for buckets $`k`$
+holding $`n_k`$ of $`N`$ cases, with average prediction $`\bar{p}_k`$ and
+observed frequency $`\bar{y}_k`$:
 
-$$\mathrm{ECE} = \sum_k \frac{n_k}{N} \, \big|\, \bar{p}_k - \bar{y}_k \,\big|$$
+```math
+\mathrm{ECE} = \sum_k \frac{n_k}{N} \, \big|\, \bar{p}_k - \bar{y}_k \,\big|
+```
 
-— here one bucket holds all 10 cases, so $\mathrm{ECE} = (10/10) \times |0.80 - 0.60| = 0.20$.
+— here one bucket holds all 10 cases, so $`\mathrm{ECE} = (10/10) \times |0.80 - 0.60| = 0.20`$.
 To repair it, simple post-hoc
 adjustments (temperature scaling, Platt scaling, isotonic regression [13])
 re-map the scores using held-out validation data. This paper measures
@@ -352,11 +364,13 @@ curves; wherever the model sits above both free strategies, triage is worth
 doing. That is the full content of the formula
 `net benefit = TP/N − FP/N × p_t/(1−p_t)`: catches minus penalized false
 alarms, with the threshold encoding how much risk justifies acting. In
-LaTeX, with threshold probability $p_t$:
+symbols, with threshold probability $`p_t`$:
 
-$$\text{net benefit} = \frac{\mathrm{TP}}{N} - \frac{\mathrm{FP}}{N} \cdot \frac{p_t}{1 - p_t}$$
+```math
+\text{net benefit} = \frac{\mathrm{TP}}{N} - \frac{\mathrm{FP}}{N} \cdot \frac{p_t}{1 - p_t}
+```
 
-and plugging in our numbers: $\frac{16}{100} - \frac{14}{100} \times \frac{0.2}{0.8} = 0.16 - 0.035 = 0.125$.
+and plugging in our numbers: $`\frac{16}{100} - \frac{14}{100} \times \frac{0.2}{0.8} = 0.16 - 0.035 = 0.125`$.
 
 ### The many roads to "is it worth using?"
 
