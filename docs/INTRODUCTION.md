@@ -2,7 +2,9 @@
 
 **Series note:** This is **Paper 3 of 4** in the clinical EEG foundation-model series. **It builds directly on Paper 1** (`eeg-foundation-benchmark`): the frozen encoder, preprocessing, and TUAB abnormality task are inputs. Label mining uses TUEG's clinician text reports, a resource exploited in almost no prior work.
 
-**Concept figure:** the triage pipeline — the EEG reading queue → Paper 1 preprocessing → frozen TUEG-pretrained encoder → three heads (TUAB abnormal/normal triage, TUEV event detection, report-mined risk) → calibration check and repair → decision-curve analysis → a reordered queue in which the highest-risk recordings are read first. See [figures/concept_figure.md](figures/concept_figure.md) for a faithful Mermaid rendering (the FigForge/NeurIPS-style PNG could not be committed with the current text-only tooling).
+![Concept figure: the frozen encoder plus clinician-report label mining turn the EEG reading queue into an automated triage that flags abnormal recordings and clinical risk](figures/01-concept-schematic.png)
+
+*Figure 1: The frozen encoder plus clinician-report label mining turn the EEG reading queue into an automated triage that flags abnormal recordings and clinical risk. (Editable Mermaid source: [figures/concept_figure.md](figures/concept_figure.md).)*
 
 ## Background
 

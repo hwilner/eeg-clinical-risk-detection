@@ -11,11 +11,15 @@ independent mathematical doors** — sets, counting tables, geometry,
 information-by-counting, adversarial thinking — none requiring calculus.
 Take whichever matches how you think.
 
-**Concept figure:** the triage pipeline — reading queue → frozen Paper 1
-encoder → three heads → calibration repair → decision-curve analysis —
-rendered in Mermaid at [figures/concept_figure.md](figures/concept_figure.md).
+![Concept figure: the frozen encoder plus clinician-report label mining turn the EEG reading queue into an automated triage that flags abnormal recordings and clinical risk](figures/01-concept-schematic.png)
+
+*Figure 1: The frozen encoder plus clinician-report label mining turn the EEG reading queue into an automated triage that flags abnormal recordings and clinical risk. (Editable Mermaid source: [figures/concept_figure.md](figures/concept_figure.md).)*
 
 ---
+
+![Data collection and measurement workflow: clinician text reports accompanying TUEG recordings are mined for labels, linking each recording to diagnostic text](figures/02-data-collection.png)
+
+*Data workflow: Clinician text reports accompanying TUEG recordings are mined for labels, linking each recording to diagnostic text.*
 
 ## Start here: the math toolkit from zero
 
