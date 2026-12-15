@@ -5,6 +5,7 @@
 ## Done
 
 - Planning documents: `docs/` (`INTRODUCTION.md`, `EXTENDED_INTRODUCTION.md`, `METHODS.md`, `RESULTS.md`) and the two committed planning figures under `docs/figures/`.
+- Repository checks: `tools/` — the consistency checks for these documents and the mutation harness that proves the checks can fail.
 - The code this protocol describes — report mining in `src/` and its synthetic tests in `tests/` — is not yet written; it is the deliverable of issues #8 and #7.
 - Open issue backlog: the atomic task map with sizes and dependencies is maintained in the [README](../README.md) table (issues #1–#15).
 - Inherited from Paper 1 (`eeg-foundation-benchmark`): the frozen channel×time patch transformer encoder (MAE-style pretraining on TUEG), preprocessing/windowing pipeline, linear-probe vs. fine-tune evaluation pattern, TUAB task wiring, subject-disjoint split harness, synthetic phase-coupling proof (pretrained AUROC 0.97–1.00 vs. from-scratch 0.47–0.58), and the small real eegmmidb demo.

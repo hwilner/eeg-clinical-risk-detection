@@ -9,6 +9,7 @@ Paper-style results tracking for this repository. Completed tables report only w
 | Component | Status | Deliverable of |
 |---|---|---|
 | Documentation (`docs/INTRODUCTION.md`, `docs/EXTENDED_INTRODUCTION.md`, `docs/METHODS.md`, `docs/figures/`) | Committed | — |
+| Repository consistency checks (`tools/`) | Committed | Issue #18 |
 | NLP label-extraction pipeline (`src/`) | Not started — blocked on `eeg-foundation-benchmark` TUEG license + preprocessing | Issue #8 |
 | Confidence tiers + manual validation sample | Not started — blocked on #8 | Issue #6 |
 | Label-noise estimates (`docs/LABEL_NOISE.md`) | Not started — blocked on #6 | Issue #5 |

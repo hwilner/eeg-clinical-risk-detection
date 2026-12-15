@@ -69,6 +69,24 @@ Paper-style results are tracked in [docs/RESULTS.md](docs/RESULTS.md): a complet
 | `tests/` | Synthetic/fixture tests. | Planned — accompany first code (issues #8, #7); run with `python -m pytest -q` once committed |
 | `configs/` | Pre-registered training configuration. | Planned — deliverable of issue #10 |
 | `results/` | Committed result tables. | Planned — deliverable of issues #9 and #13 |
+| `tools/` | Repository consistency checks and their mutation harness. | Committed |
+
+## Checks
+
+The documents of this repository make claims that a machine can check: what
+the repository contains, what Figure 1 shows, and what the worked examples
+add up to. The checks live in `tools/` and use the standard library only.
+
+| Command | What it does |
+|---|---|
+| `python tools/check_docs_consistency.py` | Runs every consistency check against the tracked files. |
+| `python tools/check_guards.py` | Mutates the documents one defect at a time and requires the checks to catch each one. |
+
+The first command exits 0 when every check passes, 1 when a claim is wrong,
+and 2 when a claim could not be verified at all: a check that cannot run
+never reports success. The second command is the proof that the checks can
+fail; a mutation that changes nothing is reported as a failure of the
+harness rather than as a pass.
 
 ## Keywords
 

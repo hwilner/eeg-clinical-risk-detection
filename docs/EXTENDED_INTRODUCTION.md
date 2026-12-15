@@ -507,7 +507,7 @@ a research-grade screening signal, never a diagnosis; the final reading
 always belongs to the specialist. Report-mined labels are noisy by design
 and we say so prominently. All real-data experiments wait on the Temple
 University data-use agreement; the repository currently contains planning
-documents and planning figures only.
+documents, planning figures and repository checks only.
 
 ## Learn more (verified links)
 
