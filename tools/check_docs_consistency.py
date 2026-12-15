@@ -268,6 +268,71 @@ def issue_numbers(text):
     return numbers
 
 
+# Characters that were used as placeholders while the files of this
+# repository were written. A placeholder that reaches a committed file means
+# the file was produced from a broken template.
+PLACEHOLDER_MARKERS = ("\u00a4", "\u00a7")
+
+
+def check_no_placeholders(report, repo):
+    """No committed file may carry a placeholder from its own generation."""
+    wrong = []
+    for path in repo.tracked:
+        if path.endswith(".png"):
+            continue
+        try:
+            text = repo.raw(path)
+        except LookupError:
+            continue
+        for marker in PLACEHOLDER_MARKERS:
+            if marker in text:
+                wrong.append("%s carries %r" % (path, marker))
+    if wrong:
+        report.fail("no-placeholder-markers", "; ".join(wrong))
+    else:
+        report.ok(
+            "no-placeholder-markers", "no committed file carries a placeholder"
+        )
+
+
+def check_workflow_expressions(report, repo):
+    """Every workflow expression must be closed and balanced.
+
+    A malformed expression stops the workflow before any job starts, so the
+    run reports a failure with no steps to inspect.
+    """
+    wrong = []
+    for path in repo.tracked:
+        if not path.startswith(".github/workflows/"):
+            continue
+        text = repo.raw(path)
+        for match in re.finditer(r"\$\{\{", text):
+            start = match.end()
+            finish = text.find("}}", start)
+            if finish < 0:
+                wrong.append(
+                    "%s has an expression that is never closed" % path
+                )
+                continue
+            expression = text[start:finish]
+            if expression.count("{") != expression.count("}"):
+                wrong.append(
+                    "%s has an unbalanced expression %r"
+                    % (path, expression.strip())
+                )
+            if "${{" in expression:
+                wrong.append(
+                    "%s has a nested expression %r" % (path, expression.strip())
+                )
+    if wrong:
+        report.fail("workflow-expressions", "; ".join(wrong))
+    else:
+        report.ok(
+            "workflow-expressions",
+            "every workflow expression is closed and balanced",
+        )
+
+
 def table_rows(body):
     """Return the rows of the first table in the given text.
 
@@ -958,6 +1023,8 @@ def main():
     check_figure1_alt_text(report, repo)
     check_figure1_source_claim(report, repo)
     check_figure1_mermaid_sync(report, repo)
+    check_no_placeholders(report, repo)
+    check_workflow_expressions(report, repo)
     check_arithmetic(report, repo)
     return report.finish()
 

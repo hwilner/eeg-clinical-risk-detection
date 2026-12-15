@@ -310,6 +310,26 @@ MUTATIONS = (
         ),
         "confidence-tier-sizes",
     ),
+    (
+        ".github/workflows/ci.yml",
+        (
+            (
+                "python-version: ${{ matrix.python-version }}",
+                "python-version: ${{ matrix.python-version ${}",
+            ),
+        ),
+        "workflow-expressions",
+    ),
+    (
+        "docs/METHODS.md",
+        (
+            (
+                "- Planning documents:",
+                "- Planning documents:\u00a4",
+            ),
+        ),
+        "no-placeholder-markers",
+    ),
 )
 
 
