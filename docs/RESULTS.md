@@ -8,7 +8,7 @@ Paper-style results tracking for this repository. Completed tables report only w
 
 | Component | Status | Deliverable of |
 |---|---|---|
-| Documentation (`docs/INTRODUCTION.md`, `docs/EXTENDED_INTRODUCTION.md`, `docs/METHODS.md`, `docs/figures/`) | Committed | — |
+| Documentation (`docs/INTRODUCTION.md`, `docs/EXTENDED_INTRODUCTION.md`, `docs/METHODS.md`, `docs/VERIFICATION.md`, `docs/figures/`) | Committed | — |
 | Repository consistency checks (`tools/`) | Committed | Issue #18 |
 | NLP label-extraction pipeline (`src/`) | Not started — blocked on `eeg-foundation-benchmark` TUEG license + preprocessing | Issue #8 |
 | Confidence tiers + manual validation sample | Not started — blocked on #8 | Issue #6 |
@@ -73,6 +73,8 @@ The following tables are registered in advance with fixed captions and columns. 
 | Date | Scope | Branch | Outcome |
 |---|---|---|---|
 | 2026-11-21 | Programme-standards audit + documentation restructure (this file, README paper sections) | main | Docs-only commits; no code or test suite committed — nothing to run |
+| 2026-12-15 | Repository consistency checks and their mutation harness (issues #16–#18), run locally and in a fresh clone of main | main @ `9b58794` | 31 checks pass; 31 of 31 mutations applied and caught — see `docs/VERIFICATION.md` |
+| 2026-12-15 | The same two commands in continuous integration | main @ `9b58794` | Run 49487750829 green: the checks on Python 3.10, 3.11 and 3.12, and the mutation harness |
 | — | Reproducibility re-run of tables and figures from a clean checkout | — | Deferred — deliverable of issue #12, blocked on #11 |
 | — | Synthetic smoke test of training arms | — | Deferred — acceptance criterion of issue #7; no `src/` or `tests/` committed yet |
 
