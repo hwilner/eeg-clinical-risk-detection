@@ -98,3 +98,4 @@ EEG, dementia, depression, clinical NLP, weak supervision, foundation models, re
 - [Extended introduction](docs/EXTENDED_INTRODUCTION.md)
 - [Materials and methods](docs/METHODS.md)
 - [Results tracking](docs/RESULTS.md)
+- [Verification record](docs/VERIFICATION.md)
