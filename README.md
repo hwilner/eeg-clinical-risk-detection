@@ -10,13 +10,13 @@ This is **Paper 3** of the clinical EEG foundation-model series (4 papers). **It
 
 Clinical EEG reports contain expert impressions — mentions of cognitive decline, dementia, or depression — that are not captured by structured metadata. This project asks whether those impressions, mined with NLP and treated as *weak labels*, are sufficient to train risk-detection classifiers on top of a frozen EEG foundation encoder, and whether the result transports to external cohorts. Label noise is treated as a core research theme, not a footnote. The full background, research questions, and data description are in [docs/INTRODUCTION.md](docs/INTRODUCTION.md).
 
-![Concept schematic](docs/figures/01-concept-schematic.png)
+![The frozen encoder plus clinician-report label mining turn the EEG reading queue into an automated triage that flags abnormal recordings and clinical risk.](docs/figures/01-concept-schematic.png)
 
-*Concept schematic of the weakly-supervised clinical risk-detection pipeline (committed planning figure; see `docs/figures/`).* 
+*Figure 1: The frozen encoder plus clinician-report label mining turn the EEG reading queue into an automated triage that flags abnormal recordings and clinical risk. (Committed planning illustration; see [`docs/figures/`](docs/figures/).)*
 
 ## Extended introduction
 
-The extended introduction covers the prior-work gap (structured EEG labels vs. free-text clinical impressions), the case for weak supervision on a frozen encoder rather than end-to-end retraining, the role of label-noise quantification as a first-class research question, and the external-validation design on open EEG cohorts. See [docs/EXTENDED_INTRODUCTION.md](docs/EXTENDED_INTRODUCTION.md) and the figure sources in [docs/figures/](docs/figures/).
+The extended introduction covers the prior-work gap (structured EEG labels vs. free-text clinical impressions), the case for weak supervision on a frozen encoder rather than end-to-end retraining, the role of label-noise quantification as a first-class research question, and the external-validation design on open EEG cohorts. See [docs/EXTENDED_INTRODUCTION.md](docs/EXTENDED_INTRODUCTION.md) and the editable Mermaid of the planned pipeline in [docs/figures/](docs/figures/).
 
 ## Materials and methods
 
@@ -69,6 +69,24 @@ Paper-style results are tracked in [docs/RESULTS.md](docs/RESULTS.md): a complet
 | `tests/` | Synthetic/fixture tests. | Planned — accompany first code (issues #8, #7); run with `python -m pytest -q` once committed |
 | `configs/` | Pre-registered training configuration. | Planned — deliverable of issue #10 |
 | `results/` | Committed result tables. | Planned — deliverable of issues #9 and #13 |
+| `tools/` | Repository consistency checks and their mutation harness. | Committed |
+
+## Checks
+
+The documents of this repository make claims that a machine can check: what
+the repository contains, what Figure 1 shows, and what the worked examples
+add up to. The checks live in `tools/` and use the standard library only.
+
+| Command | What it does |
+|---|---|
+| `python tools/check_docs_consistency.py` | Runs every consistency check against the tracked files. |
+| `python tools/check_guards.py` | Mutates the documents one defect at a time and requires the checks to catch each one. |
+
+The first command exits 0 when every check passes, 1 when a claim is wrong,
+and 2 when a claim could not be verified at all: a check that cannot run
+never reports success. The second command is the proof that the checks can
+fail; a mutation that changes nothing is reported as a failure of the
+harness rather than as a pass.
 
 ## Keywords
 

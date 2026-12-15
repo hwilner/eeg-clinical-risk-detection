@@ -9,6 +9,7 @@ Paper-style results tracking for this repository. Completed tables report only w
 | Component | Status | Deliverable of |
 |---|---|---|
 | Documentation (`docs/INTRODUCTION.md`, `docs/EXTENDED_INTRODUCTION.md`, `docs/METHODS.md`, `docs/figures/`) | Committed | — |
+| Repository consistency checks (`tools/`) | Committed | Issue #18 |
 | NLP label-extraction pipeline (`src/`) | Not started — blocked on `eeg-foundation-benchmark` TUEG license + preprocessing | Issue #8 |
 | Confidence tiers + manual validation sample | Not started — blocked on #8 | Issue #6 |
 | Label-noise estimates (`docs/LABEL_NOISE.md`) | Not started — blocked on #6 | Issue #5 |
@@ -61,7 +62,7 @@ The following tables are registered in advance with fixed captions and columns. 
 
 | Figure | Description | Status |
 |---|---|---|
-| Figure 1 | Concept schematic of the weakly-supervised clinical risk-detection pipeline (`docs/figures/01-concept-schematic.png`) | Committed (planning figure) |
+| Figure 1 | The frozen encoder plus clinician-report label mining turn the EEG reading queue into an automated triage that flags abnormal recordings and clinical risk. (`docs/figures/01-concept-schematic.png`) | Committed (planning figure) |
 | Figure 2 | Data-collection diagram (`docs/figures/02-data-collection.png`) | Committed (planning figure) |
 | Figures 3+ | Result figures for the results package, one script per figure regenerating from committed results | Planned — deliverable of issue #11, blocked on #3 |
 
