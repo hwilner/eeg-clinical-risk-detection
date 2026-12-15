@@ -10,13 +10,13 @@ This is **Paper 3** of the clinical EEG foundation-model series (4 papers). **It
 
 Clinical EEG reports contain expert impressions — mentions of cognitive decline, dementia, or depression — that are not captured by structured metadata. This project asks whether those impressions, mined with NLP and treated as *weak labels*, are sufficient to train risk-detection classifiers on top of a frozen EEG foundation encoder, and whether the result transports to external cohorts. Label noise is treated as a core research theme, not a footnote. The full background, research questions, and data description are in [docs/INTRODUCTION.md](docs/INTRODUCTION.md).
 
-![Concept schematic](docs/figures/01-concept-schematic.png)
+![The frozen encoder plus clinician-report label mining turn the EEG reading queue into an automated triage that flags abnormal recordings and clinical risk.](docs/figures/01-concept-schematic.png)
 
-*Concept schematic of the weakly-supervised clinical risk-detection pipeline (committed planning figure; see `docs/figures/`).* 
+*Figure 1: The frozen encoder plus clinician-report label mining turn the EEG reading queue into an automated triage that flags abnormal recordings and clinical risk. (Committed planning illustration; see [`docs/figures/`](docs/figures/).)*
 
 ## Extended introduction
 
-The extended introduction covers the prior-work gap (structured EEG labels vs. free-text clinical impressions), the case for weak supervision on a frozen encoder rather than end-to-end retraining, the role of label-noise quantification as a first-class research question, and the external-validation design on open EEG cohorts. See [docs/EXTENDED_INTRODUCTION.md](docs/EXTENDED_INTRODUCTION.md) and the figure sources in [docs/figures/](docs/figures/).
+The extended introduction covers the prior-work gap (structured EEG labels vs. free-text clinical impressions), the case for weak supervision on a frozen encoder rather than end-to-end retraining, the role of label-noise quantification as a first-class research question, and the external-validation design on open EEG cohorts. See [docs/EXTENDED_INTRODUCTION.md](docs/EXTENDED_INTRODUCTION.md) and the editable Mermaid of the planned pipeline in [docs/figures/](docs/figures/).
 
 ## Materials and methods
 

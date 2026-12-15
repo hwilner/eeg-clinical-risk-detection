@@ -11,9 +11,9 @@ independent mathematical doors** — sets, counting tables, geometry,
 information-by-counting, adversarial thinking — none requiring calculus.
 Take whichever matches how you think.
 
-![Concept figure: the frozen encoder plus clinician-report label mining turn the EEG reading queue into an automated triage that flags abnormal recordings and clinical risk](figures/01-concept-schematic.png)
+![The frozen encoder plus clinician-report label mining turn the EEG reading queue into an automated triage that flags abnormal recordings and clinical risk.](figures/01-concept-schematic.png)
 
-*Figure 1: The frozen encoder plus clinician-report label mining turn the EEG reading queue into an automated triage that flags abnormal recordings and clinical risk. (Editable Mermaid source: [figures/concept_figure.md](figures/concept_figure.md).)*
+*Figure 1: The frozen encoder plus clinician-report label mining turn the EEG reading queue into an automated triage that flags abnormal recordings and clinical risk. (Committed planning illustration; the editable Mermaid of the planned pipeline is [figures/concept_figure.md](figures/concept_figure.md).)*
 
 ---
 

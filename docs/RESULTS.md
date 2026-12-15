@@ -61,7 +61,7 @@ The following tables are registered in advance with fixed captions and columns. 
 
 | Figure | Description | Status |
 |---|---|---|
-| Figure 1 | Concept schematic of the weakly-supervised clinical risk-detection pipeline (`docs/figures/01-concept-schematic.png`) | Committed (planning figure) |
+| Figure 1 | The frozen encoder plus clinician-report label mining turn the EEG reading queue into an automated triage that flags abnormal recordings and clinical risk. (`docs/figures/01-concept-schematic.png`) | Committed (planning figure) |
 | Figure 2 | Data-collection diagram (`docs/figures/02-data-collection.png`) | Committed (planning figure) |
 | Figures 3+ | Result figures for the results package, one script per figure regenerating from committed results | Planned — deliverable of issue #11, blocked on #3 |
 
