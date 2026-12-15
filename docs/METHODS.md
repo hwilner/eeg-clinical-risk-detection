@@ -4,8 +4,9 @@
 
 ## Done
 
-- Repository scaffolding: `src/` (report-mining, weak-label, and risk-classification utilities), `tests/` (synthetic tests), `docs/` (`INTRODUCTION.md`, `EXTENDED_INTRODUCTION.md`, this file).
-- Open issue backlog: [#1 Mine weak clinical labels from TUEG reports](https://github.com/hwilner/eeg-clinical-risk-detection/issues/1), [#3 External validation on open EEG cohorts](https://github.com/hwilner/eeg-clinical-risk-detection/issues/3), [#4 Weakly-supervised risk classifier training](https://github.com/hwilner/eeg-clinical-risk-detection/issues/4), [#2 Assemble results package and manuscript outline](https://github.com/hwilner/eeg-clinical-risk-detection/issues/2).
+- Planning documents: `docs/` (`INTRODUCTION.md`, `EXTENDED_INTRODUCTION.md`, `METHODS.md`, `RESULTS.md`) and the two committed planning figures under `docs/figures/`.
+- The code this protocol describes — report mining in `src/` and its synthetic tests in `tests/` — is not yet written; it is the deliverable of issues #8 and #7.
+- Open issue backlog: the atomic task map with sizes and dependencies is maintained in the [README](../README.md) table (issues #1–#15).
 - Inherited from Paper 1 (`eeg-foundation-benchmark`): the frozen channel×time patch transformer encoder (MAE-style pretraining on TUEG), preprocessing/windowing pipeline, linear-probe vs. fine-tune evaluation pattern, TUAB task wiring, subject-disjoint split harness, synthetic phase-coupling proof (pretrained AUROC 0.97–1.00 vs. from-scratch 0.47–0.58), and the small real eegmmidb demo.
 
 ## Intended
@@ -69,7 +70,7 @@ Rules:
 
 ## Definition of done for the paper
 
-Issues #1–#4 closed with: TUAB triage + TUEV event results under Paper 1's harness, before/after calibration tables, decision curves with prevalence-shift sensitivity, the label-noise study, external-cohort transportability results, and the calibration/utility module packaged for reuse by Paper 4 (`eeg-fairness-generalizability-audit`).
+Issues #1–#15 closed with: TUAB triage + TUEV event results under Paper 1's harness, before/after calibration tables, decision curves with prevalence-shift sensitivity, the label-noise study, external-cohort transportability results, and the calibration/utility module packaged for reuse by Paper 4 (`eeg-fairness-generalizability-audit`).
 
 ## Evaluation protocol detail
 
