@@ -1,6 +1,6 @@
-# Introduction — Paper 3: Abnormal-EEG Triage and Clinical Risk Detection with Foundation Encoders
+# Introduction — Abnormal-EEG Triage and Clinical Risk Detection with Foundation Encoders
 
-**Series note:** This is **Paper 3 of 4** in the clinical EEG foundation-model series. **It builds directly on Paper 1** (`eeg-foundation-benchmark`): the frozen encoder, preprocessing, and TUAB abnormality task are inputs. Label mining uses TUEG's clinician text reports, a resource exploited in almost no prior work.
+This work builds directly on the companion benchmark (`eeg-foundation-benchmark`): the frozen encoder, preprocessing, and TUAB abnormality task are inputs. Label mining uses TUEG's clinician text reports, a resource exploited in almost no prior work.
 
 ![The frozen encoder plus clinician-report label mining turn the EEG reading queue into an automated triage that flags abnormal recordings and clinical risk.](figures/01-concept-schematic.png)
 
@@ -12,15 +12,15 @@ Clinical EEG is inexpensive, portable, and ubiquitous, but its interpretation is
 
 Machine learning for EEG pathology has a real but narrow track record. Convolutional decoders of raw EEG established that end-to-end learning is feasible [2], and the TUH Abnormal EEG Corpus (TUAB) — a curated subset of the Temple University Hospital EEG Corpus (TUEG, >60,000 clinical recordings [1]) with expert normal/abnormal labels [12] — enabled the benchmark result of Gemein et al., who showed that deep networks decode EEG pathology at roughly 85% balanced accuracy and, strikingly, that models trained on TUAB learn age- and pathology-related structure [10]. Event-level labels from the TUH EEG Events Corpus (TUEV) offer finer granularity: spikes, periodic discharges, and other patterns that drive the abnormal reading [1]. Reviews of the broader EEG deep-learning literature caution that many results do not replicate across sites and preprocessing choices [3, 4].
 
-Foundation models change the equation. Encoders pretrained self-supervised on TUEG — via contrastive learning [9], cross-dataset tokenization [6], or masked modeling [7, 8, 11] — inherit the pretraining paradigm of BERT [5]: learn general representations from massive unlabeled data, then adapt with few labels. Paper 1 of this series produced exactly such an encoder and a reproducible harness on TUAB/TUSZ/TUEV. What remains untested is whether these representations produce predictions that are *clinically usable*: discrimination metrics such as AUROC say nothing about whether predicted risks match observed frequencies (calibration) or whether acting on the model improves net clinical benefit (decision-curve analysis). Modern neural networks are known to be miscalibrated out of the box [13], and calibration is widely regarded as the Achilles heel of predictive analytics in medicine [14]. Decision curve analysis provides the standard framework for quantifying net benefit across threshold probabilities [15].
+Foundation models change the equation. Encoders pretrained self-supervised on TUEG — via contrastive learning [9], cross-dataset tokenization [6], or masked modeling [7, 8, 11] — inherit the pretraining paradigm of BERT [5]: learn general representations from massive unlabeled data, then adapt with few labels. The companion benchmark produced exactly such an encoder and a reproducible harness on TUAB/TUSZ/TUEV. What remains untested is whether these representations produce predictions that are *clinically usable*: discrimination metrics such as AUROC say nothing about whether predicted risks match observed frequencies (calibration) or whether acting on the model improves net clinical benefit (decision-curve analysis). Modern neural networks are known to be miscalibrated out of the box [13], and calibration is widely regarded as the Achilles heel of predictive analytics in medicine [14]. Decision curve analysis provides the standard framework for quantifying net benefit across threshold probabilities [15].
 
 ## Prior work and gap
 
-Prior abnormal-EEG work is dominated by from-scratch classifiers on TUAB [10, 12] and event detectors on TUEV [1]. Foundation-model papers evaluate on TUAB among other tasks [6–9, 11] but report only discrimination metrics. Three gaps motivate this paper: (1) no study jointly evaluates recording-level abnormality triage and event-level risk detection with pretrained representations under one protocol; (2) calibration of EEG pathology models — before and after post-hoc recalibration — is essentially unreported; and (3) no EEG triage study quantifies clinical utility with decision-curve analysis, leaving the "would this help a clinician?" question unanswered.
+Prior abnormal-EEG work is dominated by from-scratch classifiers on TUAB [10, 12] and event detectors on TUEV [1]. Foundation-model papers evaluate on TUAB among other tasks [6–9, 11] but report only discrimination metrics. Three gaps motivate this work: (1) no study jointly evaluates recording-level abnormality triage and event-level risk detection with pretrained representations under one protocol; (2) calibration of EEG pathology models — before and after post-hoc recalibration — is essentially unreported; and (3) no EEG triage study quantifies clinical utility with decision-curve analysis, leaving the "would this help a clinician?" question unanswered.
 
 ## Research questions
 
-1. How well do Paper 1's pretrained representations support abnormal-EEG triage (TUAB) and event-level risk detection (TUEV) versus from-scratch baselines [2, 10, 16]?
+1. How well do the companion benchmark's pretrained representations support abnormal-EEG triage (TUAB) and event-level risk detection (TUEV) versus from-scratch baselines [2, 10, 16]?
 2. Are foundation-model probability estimates calibrated, and how much do recalibration methods (Platt scaling, isotonic regression, temperature scaling [13]) improve them?
 3. Under decision-curve analysis [15], across which threshold-probability ranges does model-guided triage yield positive net benefit over treat-all and treat-none strategies?
 4. Does clinical utility persist under realistic prevalence shifts and on event-level (rather than recording-level) predictions?
@@ -29,20 +29,24 @@ Prior abnormal-EEG work is dominated by from-scratch classifiers on TUAB [10, 12
 
 | Resource | Content | Scale | Access |
 |---|---|---|---|
-| Paper 1 encoder + harness | Frozen TUEG-pretrained representations | internal | This series |
+| Frozen encoder + harness (`eeg-foundation-benchmark`) | Frozen TUEG-pretrained representations | internal | Companion repository |
 | TUAB [10, 12] | Expert normal/abnormal recording labels | ~3,000 recordings | Free academic license |
 | TUEV [1] | Six event types at 1-s resolution | ~500 recordings | Free academic license |
 | TUEG + clinician reports [1] | Unlabeled EEG; text reports for risk-label mining | ~60,000+ recordings | Free academic license |
 
+![Data collection and measurement workflow: clinician text reports accompanying TUEG recordings are mined for labels, linking each recording to diagnostic text](figures/02-data-collection.png)
+
+*Figure 2: Data-collection workflow — clinician text reports accompanying TUEG recordings are mined for labels, linking each recording to diagnostic text.*
+
 ## Methods
 
-Classification heads are trained on the frozen Paper 1 encoder for (a) recording-level abnormal/normal triage on TUAB and (b) event-level detection on TUEV; full fine-tuning is a comparator. Weak labels mined from TUEG clinician reports with confidence tiers provide an additional risk-detection task, with label noise treated explicitly. Calibration is assessed with reliability diagrams, expected calibration error, and calibration slope/intercept [14]; recalibration uses temperature scaling, Platt scaling, and isotonic regression fitted on validation data only [13]. Clinical utility is quantified with decision-curve analysis across clinically plausible threshold ranges [15], with net benefit reported alongside sensitivity/specificity at operating points relevant to triage (e.g., high-sensitivity rule-out). All evaluation follows Paper 1's subject-disjoint harness with bootstrap confidence intervals; baselines include EEGNet [16], the TUAB pathology pipeline of Gemein et al. [10], and published foundation encoders under identical preprocessing [6–8].
+Classification heads are trained on the frozen companion-benchmark encoder for (a) recording-level abnormal/normal triage on TUAB and (b) event-level detection on TUEV; full fine-tuning is a comparator. Weak labels mined from TUEG clinician reports with confidence tiers provide an additional risk-detection task, with label noise treated explicitly. Calibration is assessed with reliability diagrams, expected calibration error, and calibration slope/intercept [14]; recalibration uses temperature scaling, Platt scaling, and isotonic regression fitted on validation data only [13]. Clinical utility is quantified with decision-curve analysis across clinically plausible threshold ranges [15], with net benefit reported alongside sensitivity/specificity at operating points relevant to triage (e.g., high-sensitivity rule-out). All evaluation follows the companion benchmark's subject-disjoint harness with bootstrap confidence intervals; baselines include EEGNet [16], the TUAB pathology pipeline of Gemein et al. [10], and published foundation encoders under identical preprocessing [6–8].
 
 ## Expected contributions
 
 - The first joint evaluation of pretrained EEG foundation representations for abnormality triage *and* event-level risk detection with full calibration analysis.
 - A decision-curve-based assessment of when automated EEG triage actually helps, including prevalence-shift sensitivity analyses.
-- An open calibration/utility evaluation module added to the Paper 1 harness, reused by Paper 4's audit.
+- An open calibration/utility evaluation module added to the companion benchmark's harness, for reuse in later auditing work.
 
 ## Scope and boundary
 

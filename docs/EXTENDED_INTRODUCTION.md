@@ -1,9 +1,10 @@
-# Extended Introduction — Paper 3: Triage and Risk Detection, From Tiny Examples Up
+# Extended Introduction — Triage and Risk Detection, From Tiny Examples Up
 
 **Audience:** readers with no medical or machine-learning background. Every
 technical term is first built on a tiny concrete example, then named.
-**Builds on:** Paper 1 (`eeg-foundation-benchmark`) — its frozen pretrained
-encoder, preprocessing, and the TUAB normal/abnormal task are inputs here.
+**Builds on:** the companion benchmark (`eeg-foundation-benchmark`) — its
+frozen pretrained encoder, preprocessing, and the TUAB normal/abnormal task
+are inputs here.
 Citations refer to [INTRODUCTION.md](INTRODUCTION.md) in this repository.
 
 **New in this version:** each core concept now comes with **several
@@ -170,7 +171,7 @@ not flagged              2              77
 ```
 
 Catch rate = 18/20 = 90%; false-alarm burden = 3 per 80 normals; "when it
-flags, is it right?" = 18/21 ≈ 86%. Every detection metric in this paper is
+flags, is it right?" = 18/21 ≈ 86%. Every detection metric in this work is
 a ratio of these four counts. In symbols, with TP = true positives,
 FP = false alarms, FN = misses, TN = true negatives:
 
@@ -189,8 +190,8 @@ abnormality is rarer, which is why Section 6 insists on net benefit.
 
 ## 3. Where the encoder comes from: fill in the blank
 
-Labels are expensive; unlabeled EEG is abundant. Paper 1's encoder learned
-from 60,000+ unlabeled hospital recordings [1] with a game you can play on
+Labels are expensive; unlabeled EEG is abundant. The companion benchmark's
+encoder learned from 60,000+ unlabeled hospital recordings [1] with a game you can play on
 our toy wiggle: hide a number — `0, 3, 0, -3, ?, 3, 0, -3` — and you can
 guess the missing 0, because you saw the pattern. **Hiding pieces and
 learning to fill them in forces understanding of structure**, and the
@@ -199,7 +200,7 @@ hidden piece is its own answer key. This is **self-supervised pretraining**
 together" objective), the recipe popularized by BERT [5] and adapted to EEG
 by BENDr, BIOT, EEGPT, and LaBraM [6–9]. Prior from-scratch work already
 reached ~85% balanced accuracy decoding pathology on TUAB [10] — but
-accuracy was all it reported. This paper asks the next questions.
+accuracy was all it reported. This work asks the next questions.
 
 ### The many roads to learning without labels
 
@@ -303,7 +304,7 @@ observed frequency $`\bar{y}_k`$:
 — here one bucket holds all 10 cases, so $`\mathrm{ECE} = (10/10) \times |0.80 - 0.60| = 0.20`$.
 To repair it, simple post-hoc
 adjustments (temperature scaling, Platt scaling, isotonic regression [13])
-re-map the scores using held-out validation data. This paper measures
+re-map the scores using held-out validation data. This work measures
 calibration before and after repair — essentially unreported in prior EEG
 pathology work.
 
@@ -318,7 +319,7 @@ ECE is then the weighted average gap: here (10/10)×|0.80 − 0.60| = 0.20
 before repair, 0 after (on this data). *What it buys you:* the entire
 calibration module reduces to counts and relabels you could do on paper.
 *What it costs you:* the repair learns the validation set's quirks too —
-recount on a shifted population and the buckets lie again (Paper 4 audits
+recount on a shifted population and the buckets lie again (later work audits
 this per group).
 
 **Road 2 — Geometry: the reliability diagram.** Plot each bucket as a
@@ -398,7 +399,7 @@ scores 0.125 — the model wins the seat. At rate 1, treat-all scores
 model adds nothing. *What it buys you:* "clinically useful" becomes a
 win condition against named opponents, not a vibe. *What it costs you:*
 the game ignores everything not in the ledger (time saved, alarm fatigue,
-equity of who gets flagged — Paper 4's question).
+equity of who gets flagged — a question for later work).
 
 **Road 3 — Geometry: the decision curve as a race between lines.** Plot
 net benefit (y) against threshold (x): the model is one curve, treat-all a
@@ -457,7 +458,7 @@ just rates.
 
 ```mermaid
 flowchart TB
-    Q["Today's EEG queue:<br/>60 recordings, FIFO order"] --> M["Paper 3 triage model"]
+    Q["Today's EEG queue:<br/>60 recordings, FIFO order"] --> M["The triage model"]
     M --> R1["1. Recording #41 — 96% abnormal<br/>read NOW"]
     M --> R2["2. Recording #7 — 88% abnormal"]
     M --> R3["3. Recording #52 — 81% abnormal"]
@@ -468,8 +469,8 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-    A["Raw EEG"] --> B["Preprocessing<br/>from Paper 1"]
-    B --> C["Frozen Paper 1 encoder"]
+    A["Raw EEG"] --> B["Preprocessing<br/>from the companion<br/>benchmark"]
+    B --> C["Frozen companion-benchmark<br/>encoder"]
     C --> D1["TUAB abnormal/normal head"]
     C --> D2["TUEV event-detection head"]
     C --> D3["Risk head on report-mined weak labels"]
@@ -477,28 +478,17 @@ flowchart LR
     E --> F["Decision-curve analysis:<br/>net benefit vs. treat-all / treat-none"]
 ```
 
-**Where this paper sits in the series:**
-
-```mermaid
-flowchart TB
-    P1["eeg-foundation-benchmark<br/>Paper 1: pretrained encoder"] --> P3["eeg-clinical-risk-detection<br/>Paper 3: THIS REPO"]
-    P1 --> P2["eeg-seizure-forecasting<br/>Paper 2"]
-    P1 --> P4["eeg-fairness-generalizability-audit<br/>Paper 4"]
-    P3 -.calibration module reused by.-> P4
-    P3 -.audit subject.-> P4
-```
-
 ## 9. Worked example: one recording's journey
 
 A 68-year-old has a routine EEG after a confused episode; the backlog means
-it would be read on Thursday. The frozen Paper 1 encoder summarizes it; the
-triage head outputs 0.87. Three questions decide whether that number helps:
+it would be read on Thursday. The frozen companion-benchmark encoder summarizes
+it; the triage head outputs 0.87. Three questions decide whether that number helps:
 (1) *ranking* — do abnormal studies generally score higher (AUROC)? (2)
 *honesty* — among recordings scored ~0.87, are ~87% abnormal (calibration,
 repaired if not)? (3) *utility* — at this hospital's action threshold, does
 following the model beat reading everything or nothing urgently (net
 benefit)? Only three "yes"es make triage real. Most published EEG models
-answer only question one; this paper answers all three on one harness.
+answer only question one; this work answers all three on one harness.
 
 ## 10. Honest scope: triage must never diagnose
 

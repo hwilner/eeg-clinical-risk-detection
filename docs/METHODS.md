@@ -1,4 +1,4 @@
-# Methods — Paper 3: Abnormal-EEG Triage and Clinical Risk Detection
+# Methods — Abnormal-EEG Triage and Clinical Risk Detection
 
 **Audience:** new contributors. What exists, what is planned, which decisions are open (and the rule we will use to close them), plus the hygiene rules that are not negotiable.
 
@@ -8,7 +8,7 @@
 - Repository checks: `tools/` — the consistency checks for these documents and the mutation harness that proves the checks can fail.
 - The code this protocol describes — report mining in `src/` and its synthetic tests in `tests/` — is not yet written; it is the deliverable of issues #8 and #7.
 - Open issue backlog: the atomic task map with sizes and dependencies is maintained in the [README](../README.md) table (issues #1–#15).
-- Inherited from Paper 1 (`eeg-foundation-benchmark`): the frozen channel×time patch transformer encoder (MAE-style pretraining on TUEG), preprocessing/windowing pipeline, linear-probe vs. fine-tune evaluation pattern, TUAB task wiring, subject-disjoint split harness, synthetic phase-coupling proof (pretrained AUROC 0.97–1.00 vs. from-scratch 0.47–0.58), and the small real eegmmidb demo.
+- Inherited from the companion benchmark (`eeg-foundation-benchmark`): the frozen channel×time patch transformer encoder (MAE-style pretraining on TUEG), preprocessing/windowing pipeline, linear-probe vs. fine-tune evaluation pattern, TUAB task wiring, subject-disjoint split harness, synthetic phase-coupling proof (pretrained AUROC 0.97–1.00 vs. from-scratch 0.47–0.58), and the small real eegmmidb demo.
 
 ## Intended
 
@@ -21,7 +21,7 @@ Blocked on the Temple University data-use agreement (DUA) for TUEG/TUAB/TUEV. On
 
 ## Planned decisions and rationale
 
-**Frozen-encoder probes first, fine-tune as comparator.** Same rationale as the rest of the series: head-only training measures what pretraining bought; fine-tuning is reported separately so representation quality and adaptation are never conflated.
+**Frozen-encoder probes first, fine-tune as comparator.** Same rationale as the companion benchmark: head-only training measures what pretraining bought; fine-tuning is reported separately so representation quality and adaptation are never conflated.
 
 **Calibration is measured before any utility claim.** Reliability diagrams and ECE on validation data come first; recalibration is fitted on validation only; decision-curve analysis uses the recalibrated probabilities. Raw logits are never presented as risk.
 
@@ -63,15 +63,15 @@ Rules:
 
 ## Hygiene rules (non-negotiable)
 
-1. **Subject-wise splits.** No window, event, or report from a test patient in train/validation; Paper 1's leakage checks run on every experiment. Weak-label mining is fitted on training-split reports only — the mining rules must never see test reports, or label noise leaks into evaluation.
+1. **Subject-wise splits.** No window, event, or report from a test patient in train/validation; The companion benchmark's leakage checks run on every experiment. Weak-label mining is fitted on training-split reports only — the mining rules must never see test reports, or label noise leaks into evaluation.
 2. **Pretraining hygiene.** The encoder saw TUEG; overlap between pretraining patients and downstream test patients is flagged and reported, not assumed away.
 3. **Calibration before deployment-shaped claims.** Recalibration parameters come from validation folds only; test-set calibration is reported as measured, never "fixed" on test data.
-4. **Honest demo caveats.** Paper 1's numbers are a synthetic proof plus a small eegmmidb demo; every table here carries a provenance note (synthetic / eegmmidb / TUAB-TUEV-under-DUA). No diagnostic claims, ever — triage ordering only.
+4. **Honest demo caveats.** The companion benchmark's numbers are a synthetic proof plus a small eegmmidb demo; every table here carries a provenance note (synthetic / eegmmidb / TUAB-TUEV-under-DUA). No diagnostic claims, ever — triage ordering only.
 5. **Prevalence sensitivity.** Decision curves are re-computed under plausible prevalence shifts, because net benefit at 30% abnormality prevalence says little about a clinic at 60%.
 
 ## Definition of done for the paper
 
-Issues #1–#15 closed with: TUAB triage + TUEV event results under Paper 1's harness, before/after calibration tables, decision curves with prevalence-shift sensitivity, the label-noise study, external-cohort transportability results, and the calibration/utility module packaged for reuse by Paper 4 (`eeg-fairness-generalizability-audit`).
+Issues #1–#15 closed with: TUAB triage + TUEV event results under the companion benchmark's harness, before/after calibration tables, decision curves with prevalence-shift sensitivity, the label-noise study, external-cohort transportability results, and the calibration/utility module packaged for reuse by the fairness and generalizability audit (`eeg-fairness-generalizability-audit`).
 
 ## Evaluation protocol detail
 
@@ -81,7 +81,7 @@ The calibration stage produces four artifacts per model: a reliability diagram (
 
 ## Baselines and comparators
 
-Under the identical harness: (1) an EEGNet-style from-scratch convolutional baseline [16]; (2) a reimplementation of the TUAB pathology pipeline of Gemein et al. [10] as the literature reference point (~85% balanced accuracy); (3) published foundation encoders (BIOT, EEGPT, LaBraM [6–8]) under identical preprocessing; and (4) the frozen Paper 1 encoder with head-only training, with the fine-tuned encoder as the upper-bound comparator. Hyperparameters are frozen from validation results before any test pass.
+Under the identical harness: (1) an EEGNet-style from-scratch convolutional baseline [16]; (2) a reimplementation of the TUAB pathology pipeline of Gemein et al. [10] as the literature reference point (~85% balanced accuracy); (3) published foundation encoders (BIOT, EEGPT, LaBraM [6–8]) under identical preprocessing; and (4) the frozen companion-benchmark encoder with head-only training, with the fine-tuned encoder as the upper-bound comparator. Hyperparameters are frozen from validation results before any test pass.
 
 ## Risks and how we handle them
 

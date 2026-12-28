@@ -1,10 +1,6 @@
-# EEG Clinical Risk Detection (Paper 3)
+# EEG Clinical Risk Detection
 
-This independent research repository plans and tracks EEG-based detection of dementia and depression risk using the Paper 1 encoder, with labels mined from TUEG clinical reports and external validation.
-
-## Series position
-
-This is **Paper 3** of the clinical EEG foundation-model series (4 papers). **It builds on Paper 1** (`eeg-foundation-benchmark`): the frozen encoder and preprocessing pipeline are its inputs. NLP-mined report labels are validated against Paper 1's TUAB task.
+This independent research repository plans and tracks EEG-based detection of dementia and depression risk using the frozen encoder from the companion benchmark (`eeg-foundation-benchmark`), with labels mined from TUEG clinical reports and external validation.
 
 ## Introduction
 
@@ -20,7 +16,7 @@ The extended introduction covers the prior-work gap (structured EEG labels vs. f
 
 ## Materials and methods
 
-In brief: (1) mine dementia/depression labels from TUEG clinician reports with versioned NLP extraction rules, developed against synthetic/de-identified fixture reports until TUEG access is confirmed; (2) assign confidence tiers and validate a manual sample against structured fields, publishing per-tier label-noise estimates in-repo; (3) train noise-aware risk classifiers on the frozen Paper 1 encoder against a pre-registered noise model and evaluation split, reporting calibration alongside discrimination; (4) evaluate transportability on OpenNeuro/EMBARC cohorts that remain untouched until the model is frozen. The full protocol is in [docs/METHODS.md](docs/METHODS.md).
+In brief: (1) mine dementia/depression labels from TUEG clinician reports with versioned NLP extraction rules, developed against synthetic/de-identified fixture reports until TUEG access is confirmed; (2) assign confidence tiers and validate a manual sample against structured fields, publishing per-tier label-noise estimates in-repo; (3) train noise-aware risk classifiers on the frozen companion-benchmark encoder against a pre-registered noise model and evaluation split, reporting calibration alongside discrimination; (4) evaluate transportability on OpenNeuro/EMBARC cohorts that remain untouched until the model is frozen. The full protocol is in [docs/METHODS.md](docs/METHODS.md).
 
 The plan is tracked as atomic GitHub issues with dependency notes:
 
@@ -42,11 +38,11 @@ The plan is tracked as atomic GitHub issues with dependency notes:
 | #12 | Reproducibility re-run of tables and figures | XS | #11 |
 | #14 | Draft manuscript outline | XS | #11 |
 
-Dependency chains: external(Paper 1 encoder/license) → #1 → #4 → #3 → #2; #8 → #6 → #5; #10 → #7 → #9; #13 → #15; #11 → {#12, #14}.
+Dependency chains: external(companion-benchmark encoder/license) → #1 → #4 → #3 → #2; #8 → #6 → #5; #10 → #7 → #9; #13 → #15; #11 → {#12, #14}.
 
 ## Results
 
-Paper-style results are tracked in [docs/RESULTS.md](docs/RESULTS.md): a completed repository-status table, pre-registered captioned result-table shells linked to the issues that authorize them (#5, #9, #13, #15, #12), committed planning figures, and a validation record. No empirical result tables exist yet — the repository is at the planning stage and the label-mining/training chain is blocked on the Paper 1 encoder and TUEG access.
+Paper-style results are tracked in [docs/RESULTS.md](docs/RESULTS.md): a completed repository-status table, pre-registered captioned result-table shells linked to the issues that authorize them (#5, #9, #13, #15, #12), committed planning figures, and a validation record. No empirical result tables exist yet — the repository is at the planning stage and the label-mining/training chain is blocked on the companion-benchmark encoder and TUEG access.
 
 ## Research plan
 
@@ -54,10 +50,10 @@ Paper-style results are tracked in [docs/RESULTS.md](docs/RESULTS.md): a complet
 |---|---|
 | NLP mining of TUEG clinician text reports for dementia/depression labels | Versioned weak-label set with confidence tiers. |
 | Weak-label quality study vs. structured fields | Label-noise quantification (a research theme, not a footnote). |
-| Train risk classifiers on Paper 1 encoder | Detection performance with calibration. |
+| Train risk classifiers on the companion-benchmark encoder | Detection performance with calibration. |
 | External validation (OpenNeuro / EMBARC EEG) | Transportability report. |
 
-**Current status:** planning stage; blocked on Paper 1 encoder; label noise is an acknowledged core limitation.
+**Current status:** planning stage; blocked on the companion-benchmark encoder; label noise is an acknowledged core limitation.
 
 ## Repository layout
 

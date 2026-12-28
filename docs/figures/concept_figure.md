@@ -10,8 +10,8 @@
 
 ```mermaid
 flowchart LR
-    A["Raw EEG"] --> B["Preprocessing<br/>from Paper 1"]
-    B --> C["Frozen Paper 1 encoder"]
+    A["Raw EEG"] --> B["Preprocessing<br/>from the companion<br/>benchmark"]
+    B --> C["Frozen companion-benchmark<br/>encoder"]
     C --> D1["TUAB abnormal/normal head"]
     C --> D2["TUEV event-detection head"]
     C --> D3["Risk head on report-mined weak labels"]

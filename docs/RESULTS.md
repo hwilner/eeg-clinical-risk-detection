@@ -1,4 +1,4 @@
-# Results — EEG Clinical Risk Detection (Paper 3)
+# Results — EEG Clinical Risk Detection
 
 Paper-style results tracking for this repository. Completed tables report only what is verifiable from committed artifacts; pre-registered tables are structural placeholders whose captions and columns are fixed in advance, each linked to the issue that authorizes filling it. No number may be entered into a pre-registered table except by the authorizing issue, and null or negative results are reported, not omitted (see `docs/METHODS.md`).
 
@@ -13,13 +13,13 @@ Paper-style results tracking for this repository. Completed tables report only w
 | NLP label-extraction pipeline (`src/`) | Not started — blocked on `eeg-foundation-benchmark` TUEG license + preprocessing | Issue #8 |
 | Confidence tiers + manual validation sample | Not started — blocked on #8 | Issue #6 |
 | Label-noise estimates (`docs/LABEL_NOISE.md`) | Not started — blocked on #6 | Issue #5 |
-| Pre-registered training plan (`docs/ANALYSIS_PLAN.md`, `configs/`) | Not started — blocked on #1 + Paper 1 encoder | Issue #10 |
+| Pre-registered training plan (`docs/ANALYSIS_PLAN.md`, `configs/`) | Not started — blocked on #1 + the companion-benchmark encoder | Issue #10 |
 | Noise-aware / from-scratch training arms (`src/`) | Not started — blocked on #10 | Issue #7 |
 | Result tables (`results/`) | Not started — blocked on #7 | Issue #9 |
 | External transportability tables (`results/`) | Not started — blocked on #4 | Issue #13 |
 | Figure scripts (`figures/` or `src/figures/`) | Not started — blocked on #3 | Issue #11 |
 
-*Caption: Component-by-component status of the repository at the planning stage. No empirical results exist yet; every empirical component is blocked on the Paper 1 encoder and/or TUEG access, as recorded in the issue backlog (#1–#15).*
+*Caption: Component-by-component status of the repository at the planning stage. No empirical results exist yet; every empirical component is blocked on the companion-benchmark encoder and/or TUEG access, as recorded in the issue backlog (#1–#15).*
 
 ## 2. Pre-registered result tables (shells)
 
@@ -78,4 +78,4 @@ The following tables are registered in advance with fixed captions and columns. 
 | — | Reproducibility re-run of tables and figures from a clean checkout | — | Deferred — deliverable of issue #12, blocked on #11 |
 | — | Synthetic smoke test of training arms | — | Deferred — acceptance criterion of issue #7; no `src/` or `tests/` committed yet |
 
-*Caption: Record of validation activity. Heavy compute (TUEG mining, training runs, external-cohort evaluation) is deferred: it needs the Paper 1 encoder artifact and TUEG data access (external dependency, issue #1).*
+*Caption: Record of validation activity. Heavy compute (TUEG mining, training runs, external-cohort evaluation) is deferred: it needs the companion-benchmark encoder artifact and TUEG data access (external dependency, issue #1).*
